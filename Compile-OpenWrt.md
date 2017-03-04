@@ -100,8 +100,9 @@ git pull
 
 run make menuconfig and set "Target System", "Subtarget", "Target Profile";
 ```bash
+cp diffconfig .config # write changes to .config
+make defconfig # expand to full config
 make menuconfig
-make defconfig
 make prereq
 ```
 run make defconfig;
