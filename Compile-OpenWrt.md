@@ -65,6 +65,7 @@ APT::Default-Release "jessie";
 ```bash
 apt-get update 
 apt-get install build-essential libncurses5-dev gawk git subversion libssl-dev gettext unzip zlib1g-dev file python wget
+#apt-get install gcc-multilib flex git-core 
 ```
 
 Compiling from OpenWrt sources
