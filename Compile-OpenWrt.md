@@ -100,6 +100,8 @@ git pull
 run make menuconfig and set "Target System", "Subtarget", "Target Profile";
 ```bash
 make menuconfig
+make defconfig
+make prereq
 ```
 run make defconfig;
 ```bash
