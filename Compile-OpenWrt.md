@@ -1,7 +1,4 @@
-Compile OpenWrt for Kimax U35WF
-=======
-
-Instructions on how to create the compile environment on ubuntu 64bits machine
+Instructions on how to create the compile environment on ubuntu 64bits machine and Compile OpenWrt for Kimax U35WF
 
 Pre-requisites
 ------
