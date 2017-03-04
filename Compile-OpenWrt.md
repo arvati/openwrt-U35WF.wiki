@@ -98,8 +98,16 @@ git pull
 ### Config you compilation ###
 
 run make menuconfig and set "Target System", "Subtarget", "Target Profile";
+```bash
+make menuconfig
+```
 run make defconfig;
-run make menuconfig and modify set of package;
-run scripts/diffconfig.sh >mydiffconfig (save your changes in the text file mydiffconfig);
-run make V=s (build OpenWRT with console logging, you will look where build failed.).
+```bash
+./scripts/diffconfig.sh > diffconfig
+```
 
+### Run you compilation ###
+run make V=s (build OpenWRT with console logging, you will look where build failed.).
+```bash
+ionice -c 3 nice -n 20 make -j 2 V=s CONFIG_DEBUG_SECTION_MISMATCH=y 2>&1 | tee build.log | egrep -i '(warn|error)'
+```
