@@ -111,5 +111,5 @@ run make defconfig;
 ### Run you compilation ###
 run make V=s (build OpenWRT with console logging, you will look where build failed.).
 ```bash
-ionice -c 3 nice -n 20 make -j 2 V=s CONFIG_DEBUG_SECTION_MISMATCH=y 2>&1 | tee build.log | egrep -i '(warn|error)'
+make -j 2 V=s 2>&1 | tee build.log | grep -i error
 ```
