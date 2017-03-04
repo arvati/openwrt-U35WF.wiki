@@ -109,7 +109,9 @@ run make defconfig;
 ```
 
 ### Run you compilation ###
+
 run make V=s (build OpenWRT with console logging, you will look where build failed.).
 ```bash
+make dirclean
 make -j 2 V=s 2>&1 | tee build.log | grep -i error
 ```
