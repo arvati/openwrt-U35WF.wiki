@@ -119,5 +119,13 @@ unset SED
 make -j 2 V=s 2>&1 | tee build.log | grep -i error
 ```
 
+### Upload changes ###
+Cheat codes to upload changes to github again
+```bash
+git add .
+git commit 
+git push
+```
+
 ### Reference ###
 https://wiki.openwrt.org/doc/howto/build
