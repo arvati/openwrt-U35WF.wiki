@@ -115,5 +115,9 @@ run make defconfig;
 run make V=s (build OpenWRT with console logging, you will look where build failed.).
 ```bash
 make dirclean
+unset SED
 make -j 2 V=s 2>&1 | tee build.log | grep -i error
 ```
+
+### Reference ###
+https://wiki.openwrt.org/doc/howto/build
