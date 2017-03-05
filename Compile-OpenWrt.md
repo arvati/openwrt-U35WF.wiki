@@ -77,9 +77,9 @@ Compiling from OpenWrt sources
 
 ```bash
 mkdir ~/chaos_calmer; cd ~/chaos_calmer
-git clone -b chaos_calmer https://github.com/arvati/openwrt-U35WF.git
+git clone -b chaos_calmer --single-branch https://github.com/arvati/openwrt-U35WF.git
 mkdir ~/trunk; cd ~/trunk
-git clone -b master https://github.com/arvati/openwrt-U35WF.git
+git clone -b master --single-branch https://github.com/arvati/openwrt-U35WF.git
 cd ~/
 # to update again from repo use this command
 cd ~/chaos_calmer/openwrt-U35WF
