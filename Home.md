@@ -7,7 +7,8 @@ References:
 * picture showing uart connection (TX, RX pins on U35WF  are pins 6 and 7 counted from left on the front of the big connector between the two boards ) = https://postimg.cc/image/l6xt09hrj
 * russian page with uart connection with Kimax U25WF = http://qpcb.buhost.ru/?page_id=87
 * Kimax U25AWF uart connection = https://forum.openwrt.org/viewtopic.php?pid=305747#p305747
-* Kimax U25WF forum page = https://forum.openwrt.org/viewtopic.php?pid=305747
+* Kimax U25WF forum page 1 = https://forum.openwrt.org/viewtopic.php?pid=305747
+* Kimax U25WF forum page 2 = https://forum.openwrt.org/viewtopic.php?pid=305643
 * kh_shad user patch for Kimax U25AWF = http://rghost.net/download/8rHRdG6rr/cd801c2c0cbcf87a1da4682372a833091cd65fe9/U25AWF.patch
 * kh_shad user config for Kimax U25AWF = http://rghost.net/private/6PqVC9Rl4/7cfa15f805be06a037f65bb76a233526
 * danman user patch for Kimax U25AWF = https://github.com/openwrt/openwrt/pull/380/files
