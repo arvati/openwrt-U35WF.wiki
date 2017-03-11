@@ -48,7 +48,40 @@ You choosed 4
 raspi_read: from:40028 len:6 
 4: System Enter Boot Command Line Interface.
 U-Boot 1.1.3 (Jan  7 2013 - 11:32:07)
-MT7620 # 
+MT7620 # printenv
+bootcmd=tftp
+bootdelay=5
+baudrate=57600
+ethaddr="00:AA:BB:CC:DD:10"
+filesize=44a9f9
+fileaddr=80A00000
+ipaddr=10.10.10.123
+serverip=10.10.10.3
+autostart=no
+bootfile=ap-mt7620n-v11.linux
+stdin=serial
+stdout=serial
+stderr=serial
+MT7620 # help
+?       - alias for 'help'
+bootm   - boot application image from memory
+cp      - memory copy
+erase   - erase SPI FLASH memory
+go      - start application at address 'addr'
+help    - print online help
+loadb   - load binary file over serial line (kermit mode)
+md      - memory display
+mdio   - Ralink PHY register R/W command !!
+mm      - memory modify (auto-incrementing)
+nm      - memory modify (constant address)
+printenv- print environment variables
+reset   - Perform RESET of the CPU
+rf      - read/write rf register
+saveenv - save environment variables to persistent storage
+setenv  - set environment variables
+tftpboot- boot image via network using TFTP protocol
+version - print monitor version
+
 ```
 
 
