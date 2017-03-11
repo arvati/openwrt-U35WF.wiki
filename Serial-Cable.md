@@ -15,8 +15,9 @@ Port setting: 9600 8n1
 
 
 References:
-https://forum.openwrt.org/viewtopic.php?id=61854
-https://forum.openwrt.org/viewtopic.php?id=56056
-https://forum.openwrt.org/viewtopic.php?pid=305747#p305747
-https://wiki.openwrt.org/toh/hwdata/blueendless/blueendless_u25awf
-https://forum.openwrt.org/viewtopic.php?id=66908
+* https://forum.openwrt.org/viewtopic.php?id=61854
+* https://forum.openwrt.org/viewtopic.php?id=56056
+* https://forum.openwrt.org/viewtopic.php?pid=305747#p305747
+* http://qpcb.buhost.ru/?page_id=87
+* https://wiki.openwrt.org/toh/hwdata/blueendless/blueendless_u25awf
+* https://forum.openwrt.org/viewtopic.php?id=66908
