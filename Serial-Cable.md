@@ -89,8 +89,7 @@ cp ~/Downloads/openwrt-ramips-mt7620-u35wf-full-squashfs-sysupgrade.bin /var/lib
 
 ```bash
 setenv serverip 192.168.1.31
-setenv ipaddr 192.168.2.10
-0x81000000
+setenv ipaddr 192.168.1.150
 tftpboot 0x81000000 openwrt-ramips-mt7620-u35wf-full-squashfs-sysupgrade.bin
 bootm 0x81000000
 ```
