@@ -1,7 +1,7 @@
 To connect to serial port of Kimax U35WF connect UART TTL cable at:
-* Black Wire GND = ground
-* Green Wire TX = pin 6
-* White Wire RX = pin 7
+* Black Wire GND = ground pin 11 (inside)
+* Green Wire TX = pin 7 (outside)
+* White Wire RX = pin 6 (outside)
 
 Use may use a cable with PL2303 like this one= http://s.aliexpress.com/2Q3eu2Q7
 And follow this picture also =  http://postimg.org/image/l6xt09hrj
@@ -10,7 +10,46 @@ Two types of serial connection:
 Port setting: 57600 8n1
 screen /dev/ttyUSB0 57600
 To end the session, use Ctrl-A,Shift-K.
-Port setting: 9600 8n1
+Another Port setting would be: 9600 8n1
+
+```bash
+U-Boot 1.1.3 (Jan  7 2013 - 11:32:07)
+Board: Ralink APSoC DRAM:  64 MB
+relocate_code Pointer at: 83fb4000
+enable ephy clock...done. rf reg 29 = 5
+SSC disabled.
+spi_wait_nsec: 29 
+spi device id: c2 20 18 c2 20 (2018c220)
+find flash: MX25L12805D
+raspi_read: from:30000 len:1000 
+raspi_read: from:30000 len:1000 
+============================================ 
+Ralink UBoot Version: 4.1.0.0
+-------------------------------------------- 
+ASIC 7620_MP (Port5<->None)
+DRAM component: 512 Mbits DDR, width 16
+DRAM bus: 16 bit
+Total memory: 64 MBytes
+Flash component: SPI Flash
+Date:Jan  7 2013  Time:11:32:07
+============================================ 
+icache: sets:512, ways:4, linesz:32 ,total:65536
+dcache: sets:256, ways:4, linesz:32 ,total:32768 
+ ##### The CPU freq = 580 MHZ #### 
+ estimate memory size =64 Mbytes
+Please choose the operation: 
+   1: Load system code to SDRAM via TFTP. 
+   2: Load system code then write to Flash via TFTP. 
+   3: Boot system code via Flash (default).
+   4: Entr boot command line interface.
+   7: Load Boot Loader code then write to Flash via Serial. 
+   9: Load Boot Loader code then write to Flash via TFTP.                                                              
+You choosed 4
+raspi_read: from:40028 len:6 
+4: System Enter Boot Command Line Interface.
+U-Boot 1.1.3 (Jan  7 2013 - 11:32:07)
+MT7620 # 
+```
 
 
 
