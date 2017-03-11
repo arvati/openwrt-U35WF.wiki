@@ -84,7 +84,16 @@ version - print monitor version
 
 ```
 
+Copy boot file to a tftp server: Config tftp server dir /var/lib/tftpboot at cat /etc/default/tftpd-hpa
+cp ~/Downloads/openwrt-ramips-mt7620-u35wf-full-squashfs-sysupgrade.bin /var/lib/tftpboot
 
+```bash
+setenv serverip 192.168.1.31
+setenv ipaddr 192.168.1.13
+0x81000000
+tftpboot 0x81000000 openwrt-ramips-mt7620-u35wf-full-squashfs-sysupgrade.bin
+bootm 0x81000000
+```
 
 References:
 * https://forum.openwrt.org/viewtopic.php?id=61854
