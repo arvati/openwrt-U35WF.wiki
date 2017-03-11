@@ -102,13 +102,13 @@ loadb 0x81000000
 ```
 
 At linux machine (after loadb):
-sudo apt-get install ckermit
-cp /var/lib/tftpboot/openwrt-ramips-mt7620-u35wf-full-squashfs-sysupgrade.bin ~/code.bin
-cd ~/
-nano ~/.kermrc
+sudo apt-get install ckermit    
+cp /var/lib/tftpboot/openwrt-ramips-mt7620-u35wf-full-squashfs-sysupgrade.bin ~/code.bin    
+cd ~/    
+nano ~/.kermrc    
 ```bash
-set line /dev/ttyUSB0 # Just make sure you got the right USB interface
 set speed 57600
+set line /dev/ttyUSB0 # Just make sure you got the right USB interface
 set carrier-watch off
 set handshake none
 set flow-control none
