@@ -94,6 +94,39 @@ tftpboot 0x81000000 openwrt-ramips-mt7620-u35wf-full-squashfs-sysupgrade.bin
 bootm 0x81000000
 ```
 
+Using kermit
+
+At uboot console:
+```bash
+loadb 0x81000000
+```
+
+At linux machine (after loadb):
+sudo apt-get install ckermit
+cp /var/lib/tftpboot/openwrt-ramips-mt7620-u35wf-full-squashfs-sysupgrade.bin ~/code.bin
+cd ~/
+nano ~/.kermrc
+```bash
+set line /dev/ttyUSB0 # Just make sure you got the right USB interface
+set speed 57600
+set carrier-watch off
+set handshake none
+set flow-control none
+robust
+set file type bin
+set file name lit
+set rec pack 1000
+set send pack 1000
+set window 5
+send code.bin # Make sure you include a proper path to the file. That's why I just kept it in /home/$user
+```
+kermit -c
+
+At uboot console again:
+```bash
+bootm 0x81000000
+```
+
 References:
 * https://forum.openwrt.org/viewtopic.php?id=61854
 * https://forum.openwrt.org/viewtopic.php?id=56056
