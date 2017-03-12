@@ -12,18 +12,21 @@ config interface 'lan'
 	option force_link '1'
 	option macaddr '20:0a:8e:db:7a:ac'
 	option type 'bridge'
-	option proto 'static'
-	option ipaddr '192.168.1.1'
-	option netmask '255.255.255.0'
-	option ip6assign '60'
-config interface 'wan'
-	option ifname 'eth0.2'
-	option force_link '1'
-	option macaddr '20:0a:8e:db:7a:ad'
-	option proto 'dhcp'
-config interface 'wan6'
-	option ifname 'eth0.2'
-	option proto 'dhcpv6'
+        #option proto 'dhcp'
+        option proto 'static'
+        option ipaddr '192.168.1.14'
+        option netmask '255.255.255.0'
+        option ip6assign '60'
+        option dns 192.168.1.1
+        option gateway 192.168.1.1
+config interface 'service'
+        option proto 'static'
+        option ipaddr '192.168.169.1'
+        option netmask '255.255.255.0'
+config interface 'lan6'
+        option proto 'dhcpv6'
+        option ifname '@lan'
+        option reqprefix no
 config switch
 	option name 'switch0'
 	option reset '1'
@@ -31,11 +34,7 @@ config switch
 config switch_vlan
 	option device 'switch0'
 	option vlan '1'
-	option ports '1 2 3 4 6t'
-config switch_vlan
-	option device 'switch0'
-	option vlan '2'
-	option ports '0 6t'
+	option ports '0 1 2 3 4 6t'
 ```
 
 cat /etc/config/dhcp
@@ -57,15 +56,21 @@ config dnsmasq
 	option resolvfile '/tmp/resolv.conf.auto'
 	option localservice '1'
 config dhcp 'lan'
-	option interface 'lan'
-	option start '100'
-	option limit '150'
-	option leasetime '12h'
-	option dhcpv6 'server'
-	option ra 'server'
-config dhcp 'wan'
-	option interface 'wan'
-	option ignore '1'
+  option interface 'lan'
+  option ignore '1'
+  option start '100'
+  option limit '150'
+  option leasetime '12h'
+  option dhcpv6 'disabled'
+  option ra 'disabled'
+config dhcp 'service'
+  option interface 'service'
+  option start '10'
+  option limit '15'
+  option leasetime '1h'
+  option dhcpv6 'disabled'
+  option ra 'disabled'
+  option ignore '0'
 config odhcpd 'odhcpd'
 	option maindhcp '0'
 	option leasefile '/tmp/hosts/odhcpd'
@@ -79,15 +84,39 @@ config wifi-device  radio0
 	option channel  11
 	option hwmode	11g
 	option path	'10180000.wmac'
-	option htmode	HT20
-	# REMOVE THIS LINE TO ENABLE WIFI:
-	option disabled 1
+	option channel 1
+	option htmode HT40
+	option country '00'
+	option txpower '17'
+	option distance '30'
 config wifi-iface
-	option device   radio0
-	option network  lan
-	option mode     ap
-	option ssid     OpenWrt
+	option device radio0
+	option network lan
+	option ssid 'casa'
+	option mode 'sta'
+	option wds '1'
+	#option bssid '90:F6:52:D4:F2:50'
+	option bssid '90:F6:52:57:57:F0'
+	option encryption 'psk-mixed+tkip+ccmp'
+	option disabled '0'
+	option key 'wifipassword'
+config wifi-iface
+	option device radio0
+	option network lan
+	option ssid 'casa'
+	option mode 'ap'
+	option wds '0'
+	option encryption 'psk-mixed+tkip+ccmp'
+	option hidden '1'
+	option key 'wifipassword'
+config wifi-iface
+	option device radio0
+	option network service
+	option mode ap
+	option ssid kimax-u35wf
 	option encryption none
+	option isolate 1
+	option hidden '0'
 ```
 
 cat /etc/config/uhttpd
@@ -113,9 +142,9 @@ config uhttpd 'main'
 config cert 'px5g'
 	option days '730'
 	option bits '1024'
-	option country 'ZZ'
-	option state 'Somewhere'
-	option location 'Uknown'
+	option country 'BR'
+	option state 'Sao Paulo'
+	option location 'Sao Jose do Rio Preto'
 	option commonname 'OpenWrt'
 ```
 
@@ -137,189 +166,94 @@ config defaults
 	option input		ACCEPT
 	option output		ACCEPT
 	option forward		REJECT
-# Uncomment this line to disable ipv6 rules
-#	option disable_ipv6	1
+	option disable_ipv6	1
+        option drop_invalid '1'
 config zone
 	option name		lan
 	list   network		'lan'
+        list network 'lan6'
 	option input		ACCEPT
 	option output		ACCEPT
 	option forward		ACCEPT
-config zone
-	option name		wan
-	list   network		'wan'
-	list   network		'wan6'
-	option input		REJECT
-	option output		ACCEPT
-	option forward		REJECT
-	option masq		1
-	option mtu_fix		1
-config forwarding
-	option src		lan
-	option dest		wan
-# We need to accept udp packets on port 68,
-# see https://dev.openwrt.org/ticket/4108
-config rule
-	option name		Allow-DHCP-Renew
-	option src		wan
-	option proto		udp
-	option dest_port	68
-	option target		ACCEPT
-	option family		ipv4
-# Allow IPv4 ping
-config rule
-	option name		Allow-Ping
-	option src		wan
-	option proto		icmp
-	option icmp_type	echo-request
-	option family		ipv4
-	option target		ACCEPT
-config rule
-	option name		Allow-IGMP
-	option src		wan
-	option proto		igmp
-	option family		ipv4
-	option target		ACCEPT
-# Allow DHCPv6 replies
-# see https://dev.openwrt.org/ticket/10381
-config rule
-	option name		Allow-DHCPv6
-	option src		wan
-	option proto		udp
-	option src_ip		fe80::/10
-	option src_port		547
-	option dest_ip		fe80::/10
-	option dest_port	546
-	option family		ipv6
-	option target		ACCEPT
-config rule
-	option name		Allow-MLD
-	option src		wan
-	option proto		icmp
-	option src_ip		fe80::/10
-	list icmp_type		'130/0'
-	list icmp_type		'131/0'
-	list icmp_type		'132/0'
-	list icmp_type		'143/0'
-	option family		ipv6
-	option target		ACCEPT
-# Allow essential incoming IPv6 ICMP traffic
-config rule
-	option name		Allow-ICMPv6-Input
-	option src		wan
-	option proto	icmp
-	list icmp_type		echo-request
-	list icmp_type		echo-reply
-	list icmp_type		destination-unreachable
-	list icmp_type		packet-too-big
-	list icmp_type		time-exceeded
-	list icmp_type		bad-header
-	list icmp_type		unknown-header-type
-	list icmp_type		router-solicitation
-	list icmp_type		neighbour-solicitation
-	list icmp_type		router-advertisement
-	list icmp_type		neighbour-advertisement
-	option limit		1000/sec
-	option family		ipv6
-	option target		ACCEPT
-# Allow essential forwarded IPv6 ICMP traffic
-config rule
-	option name		Allow-ICMPv6-Forward
-	option src		wan
-	option dest		*
-	option proto		icmp
-	list icmp_type		echo-request
-	list icmp_type		echo-reply
-	list icmp_type		destination-unreachable
-	list icmp_type		packet-too-big
-	list icmp_type		time-exceeded
-	list icmp_type		bad-header
-	list icmp_type		unknown-header-type
-	option limit		1000/sec
-	option family		ipv6
-	option target		ACCEPT
 # include a file with users custom iptables rules
 config include
 	option path /etc/firewall.user
-### EXAMPLE CONFIG SECTIONS
-# do not allow a specific ip to access wan
-#config rule
-#	option src		lan
-#	option src_ip	192.168.45.2
-#	option dest		wan
-#	option proto	tcp
-#	option target	REJECT
-# block a specific mac on wan
-#config rule
-#	option dest		wan
-#	option src_mac	00:11:22:33:44:66
-#	option target	REJECT
-# block incoming ICMP traffic on a zone
-#config rule
-#	option src		lan
-#	option proto	ICMP
-#	option target	DROP
-# port redirect port coming in on wan to lan
-#config redirect
-#	option src			wan
-#	option src_dport	80
-#	option dest			lan
-#	option dest_ip		192.168.16.235
-#	option dest_port	80
-#	option proto		tcp
-# port redirect of remapped ssh port (22001) on wan
-#config redirect
-#	option src		wan
-#	option src_dport	22001
-#	option dest		lan
-#	option dest_port	22
-#	option proto		tcp
-# allow IPsec/ESP and ISAKMP passthrough
+config zone
+        option name 'service'
+        list network 'service'
+        option forward 'REJECT'
+        option family 'ipv4'
+        list masq_dest '192.168.8.1/255.255.255.255'
+        option input 'REJECT'
+        option output 'ACCEPT'
 config rule
-	option src		wan
-	option dest		lan
-	option proto		esp
-	option target		ACCEPT
+        option src 'service'
+        option src_port '67-68'
+        option dest_port '67-68'
+        option proto 'udp'
+        option target 'ACCEPT'
+        option name 'Allow DHCP request'
 config rule
-	option src		wan
-	option dest		lan
-	option dest_port	500
-	option proto		udp
-	option target		ACCEPT
-### FULL CONFIG SECTIONS
-#config rule
-#	option src		lan
-#	option src_ip	192.168.45.2
-#	option src_mac	00:11:22:33:44:55
-#	option src_port	80
-#	option dest		wan
-#	option dest_ip	194.25.2.129
-#	option dest_port	120
-#	option proto	tcp
-#	option target	REJECT
-#config redirect
-#	option src		lan
-#	option src_ip	192.168.45.2
-#	option src_mac	00:11:22:33:44:55
-#	option src_port		1024
-#	option src_dport	80
-#	option dest_ip	194.25.2.129
-#	option dest_port	120
-#	option proto	tcp
+        option name 'Allow Ping'
+        option src 'service'
+        option proto 'icmp'
+        option icmp_type 'echo-request'
+        option target 'ACCEPT'
+config rule
+        option name 'Allow IGMP'
+        option src 'service'
+        option proto 'igmp'
+        option target 'ACCEPT'
+config rule                                         
+        option src 'service'    
+        option dest_port '53'                       
+        option proto 'tcpudp' 
+        option target 'ACCEPT'         
+        option name 'Allow DNS Queries'
+config rule                                    
+        option enabled '1'    
+        option target 'ACCEPT'                  
+        option name 'Allow SSH'
+        option proto 'tcp'     
+        option dest_port '22'
+        option src 'service'                       
+config rule                     
+        option src 'service'            
+        option name 'Allow service -> http LAN'
+        option proto 'tcp'              
+        option dest_port '80'   
+        option target 'ACCEPT'       
+config rule                                    
+        option target 'ACCEPT'
+        option src 'service'           
+        option name 'Allow service -> https LAN'
+        option proto 'tcp'             
+        option dest_port '443'              
+config rule                   
+        option src 'service'                    
+        option name 'Deny service -> Other LAN'
+        option proto 'all'    
+        option target 'DROP'  
+        option dest '*' 
 ```
 
 cat /etc/config/system
 ```bash
 config system
-	option hostname 'OpenWrt'
-	option timezone 'UTC'
+    option hostname 'kimax-u35wf'
+    option zonename 'America/Sao Paulo'
+    option timezone 'BRT3BRST,M10.3.0/0,M2.3.0/0'
 config timeserver 'ntp'
-	list server '0.openwrt.pool.ntp.org'
-	list server '1.openwrt.pool.ntp.org'
-	list server '2.openwrt.pool.ntp.org'
-	list server '3.openwrt.pool.ntp.org'
-	option enabled '1'
-	option enable_server '0'
+ list server 'c.st1.ntp.br'
+ list server 'b.st1.ntp.br'
+ list server 'd.st1.ntp.br'
+ list server 'a.ntp.br'
+ list server 'a.st1.ntp.br'
+ list server 'gps.ntp.br'
+ list server 'b.ntp.br'
+ list server 'c.ntp.br'
+ option enabled '1'
+ option enable_server '0'
 config led 'led_wifi_led'
 	option name 'wifi'
 	option sysfs 'u35wf:red:wifi'
