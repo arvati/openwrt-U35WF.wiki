@@ -1,3 +1,11 @@
+upgraded version at = https://github.com/vanaware/openwrt/releases/tag/v17.01.4-u35wf-v1
+
+This release is just for historical purposes
+
+
+
+
+
 This work is based on information available at forum page : https://forum.openwrt.org/viewtopic.php?id=66908
 
 The goal is create an firmware to install openwrt to Blueendless Kimax U35WF device.
